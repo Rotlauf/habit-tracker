@@ -1,5 +1,7 @@
+import { ExpenseRow } from "@/entities/expense";
+
 const App = () => {
-  return <div>App</div>;
+  return <ExpenseRow />;
 };
 
 export default App;
