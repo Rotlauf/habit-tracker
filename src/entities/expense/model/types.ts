@@ -2,7 +2,7 @@ export interface Expense {
   id: string;
   amount: number;
   date: string;
-  categoryId: CategoryId;
+  category_id: CategoryId;
   description?: string;
   createdAt: string;
 }
@@ -10,12 +10,12 @@ export interface Expense {
 export interface CreateExpenseDto {
   amount: number;
   date: string;
-  categoryId: CategoryId;
+  category_id: CategoryId;
   description?: string;
 }
 
 export interface ExpenseFilter {
-  categoryId: CategoryId | null;
+  category_id: CategoryId | null;
   from: string | null;
   to: string | null;
 }

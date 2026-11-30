@@ -23,6 +23,7 @@ export class ExpenseStore {
       const data = await expenseApi.getAll();
       runInAction(() => {
         this.items = data;
+        console.log(data);
       });
     } finally {
       runInAction(() => {
