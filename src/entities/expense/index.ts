@@ -1,2 +1,3 @@
-export { default as ExpenseRow } from "./ui/ExpenseRow";
-export type { ExpenseRowProps } from "./ui/ExpenseRow";
+export * from "./model/types";
+export { default as ExpenseCategoryTag } from "./ui/ExpenseCategoryTag";
+export { default as ExpenseRowActions } from "./ui/ExpenseRowActions";

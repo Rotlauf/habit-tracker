@@ -20,6 +20,12 @@ export interface ExpenseFilter {
   to: string | null;
 }
 
+export type Filters = {
+  period: [Date, Date] | null;
+  categoryId: string | undefined;
+  query: string | undefined;
+};
+
 export const EXPENSE_CATEGORIES = [
   { id: "food", label: "Продукты" },
   { id: "transport", label: "Транспорт" },

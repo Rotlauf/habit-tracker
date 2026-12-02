@@ -1,20 +1,5 @@
-import { ExpenseRow } from "@/entities/expense";
+import AppRouter from "@/app/router/AppRouter";
 
-const App = () => {
-  return (
-    <ExpenseRow
-      expense={{
-        id: "1",
-        amount: 200,
-        date: "2026-12-06",
-        category_id: "food",
-        description: "Кино",
-        createdAt: new Date().toISOString(),
-      }}
-      onEdit={() => {}}
-      onRemove={() => {}}
-    />
-  );
-};
+const App = () => <AppRouter />;
 
 export default App;
