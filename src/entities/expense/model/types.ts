@@ -20,7 +20,7 @@ export interface ExpenseFilter {
   to: string | null;
 }
 
-export type Filters = {
+export type ExpenseFiltersType = {
   period: [Date, Date] | null;
   categoryId: string | undefined;
   query: string | undefined;
