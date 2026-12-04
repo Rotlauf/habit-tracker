@@ -1,6 +1,9 @@
 import type { ColumnsType } from "antd/es/table";
 import type { Expense } from "@/entities/expense/model/types";
-import { formatExpenseAmount, formatExpenseDate } from "@/entities/expense/lib/format";
+import {
+  formatExpenseAmount,
+  formatExpenseDate,
+} from "@/entities/expense/lib/format";
 import ExpenseCategoryTag from "@/entities/expense/ui/ExpenseCategoryTag";
 import ExpenseRowActions from "@/entities/expense/ui/ExpenseRowActions";
 
@@ -11,7 +14,6 @@ type ExpensesTableHandlers = {
 
 export const createExpensesTableColumns = ({
   onEdit,
-  onRemove,
 }: ExpensesTableHandlers): ColumnsType<Expense> => [
   {
     title: "Дата",
@@ -50,7 +52,7 @@ export const createExpensesTableColumns = ({
     render: (_, expense) => (
       <ExpenseRowActions
         onEdit={onEdit ? () => onEdit(expense) : undefined}
-        onRemove={onRemove ? () => onRemove(expense.id) : undefined}
+        id={expense.id}
       />
     ),
   },

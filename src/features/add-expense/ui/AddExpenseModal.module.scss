@@ -1,0 +1,87 @@
+.amountField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding-right: 12px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.amountField:focus-within {
+  border-color: #4096ff;
+}
+
+:global(.ant-form-item-has-error) .amountField,
+.amountField_error {
+  border-color: #ff4d4f;
+}
+
+:global(.ant-form-item-has-error) .amountField:focus-within {
+  border-color: #ff4d4f;
+}
+
+.amountField {
+  :global(.ant-input-number),
+  :global(.ant-input-number-outlined),
+  :global(.ant-input-number-borderless),
+  :global(.ant-input-number-affix-wrapper),
+  :global(.ant-input-number-affix-wrapper-outlined),
+  :global(.ant-input-number-affix-wrapper-borderless),
+  :global(.ant-input-number-status-error),
+  :global(.ant-input-number-status-warning) {
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent !important;
+  }
+
+  :global(.ant-input-number:hover),
+  :global(.ant-input-number-focused),
+  :global(.ant-input-number:focus),
+  :global(.ant-input-number:focus-within),
+  :global(.ant-input-number-affix-wrapper:hover),
+  :global(.ant-input-number-affix-wrapper-focused),
+  :global(.ant-input-number-affix-wrapper:focus-within),
+  :global(.ant-input-number-status-error:focus-within),
+  :global(.ant-input-number-status-warning:focus-within) {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent !important;
+  }
+
+  :global(.ant-input-number-input-wrap) {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  :global(.ant-input-number-input:focus) {
+    box-shadow: none !important;
+    outline: none !important;
+  }
+}
+
+.currency {
+  flex-shrink: 0;
+  color: rgba(0, 0, 0, 0.88);
+  font-size: 14px;
+  line-height: 22px;
+  user-select: none;
+}
+
+.form {
+  :global(.ant-form-item-additional) {
+    margin-top: 4px;
+    margin-bottom: 6px;
+  }
+}
+
+.footer {
+  padding-top: 10px;
+}

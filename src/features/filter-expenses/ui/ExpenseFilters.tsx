@@ -15,6 +15,7 @@ export const ExpenseFilters = ({ value, onChange }: ExpenseFiltersProps) => {
     <div className={styles.filters}>
       <div>
         <DatePicker.RangePicker
+          placeholder={["Начало", "Конец"]}
           onChange={(v) =>
             onChange({
               ...value,

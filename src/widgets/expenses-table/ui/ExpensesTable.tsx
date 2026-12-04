@@ -1,8 +1,7 @@
-import { Empty, Skeleton, Table, Typography } from "antd";
+import { Empty, Skeleton, Table } from "antd";
 import type { Expense } from "@/entities/expense";
 import { createExpensesTableColumns } from "./expense-table-columns";
-import styles from "./ExpensesTable.module.scss";
-import { formatExpenseAmount } from "@/entities/expense/lib/format";
+import { ExpenseTotal } from "@/entities/expense";
 import { sumOf } from "@/entities/expense/lib/sumOf";
 
 export type ExpensesTableProps = {
@@ -27,19 +26,19 @@ const ExpensesTable = ({
       ) : expenses.length === 0 ? (
         <Empty description="Нет трат по заданным фильтрам" />
       ) : (
-        <Table<Expense>
-          rowKey="id"
-          loading={loading}
-          showHeader={showHeader}
-          dataSource={expenses}
-          columns={createExpensesTableColumns({ onEdit, onRemove })}
-          scroll={{ x: true }}
-          pagination={{ pageSize: 10, showSizeChanger: false }}
-        />
+        <>
+          <Table<Expense>
+            rowKey="id"
+            loading={loading}
+            showHeader={showHeader}
+            dataSource={expenses}
+            columns={createExpensesTableColumns({ onEdit, onRemove })}
+            scroll={{ x: true }}
+            pagination={{ pageSize: 10, showSizeChanger: false }}
+          />
+          <ExpenseTotal amount={sumOf(expenses)} />
+        </>
       )}
-      <Typography.Text strong className={styles.total}>
-        Итого за период: {formatExpenseAmount(sumOf(expenses))}
-      </Typography.Text>
     </>
   );
 };

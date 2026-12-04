@@ -28,4 +28,16 @@ export const expenseApi = {
 
     if (error) throw error;
   },
+
+  async update(id: string, dto: CreateExpenseDto): Promise<Expense> {
+    const { data, error } = await supabase
+      .from("expenses")
+      .update(dto)
+      .eq("id", id)
+      .select()
+      .single();
+
+    if (error) throw error;
+    return data;
+  },
 };

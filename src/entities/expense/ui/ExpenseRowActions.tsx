@@ -1,16 +1,13 @@
-import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import { RemoveExpenseButton } from "@/features/remove-expense";
+import { EditOutlined } from "@ant-design/icons";
 import { Button, Space } from "antd";
 
 type ExpenseRowActionsProps = {
   onEdit?: () => void;
-  onRemove?: () => void;
+  id: string;
 };
 
-const ExpenseRowActions = ({ onEdit, onRemove }: ExpenseRowActionsProps) => {
-  if (!onEdit && !onRemove) {
-    return null;
-  }
-
+const ExpenseRowActions = ({ onEdit, id }: ExpenseRowActionsProps) => {
   return (
     <Space size="middle">
       {onEdit && (
@@ -21,15 +18,7 @@ const ExpenseRowActions = ({ onEdit, onRemove }: ExpenseRowActionsProps) => {
           aria-label="Редактировать"
         />
       )}
-      {onRemove && (
-        <Button
-          type="text"
-          danger
-          icon={<DeleteOutlined />}
-          onClick={onRemove}
-          aria-label="Удалить"
-        />
-      )}
+      <RemoveExpenseButton id={id} />
     </Space>
   );
 };

@@ -18,6 +18,15 @@ export class ExpenseStore {
     });
   }
 
+  async ensureLoaded() {
+    if (this.items.length > 0 || this.isLoading) return;
+    await this.load();
+  }
+
+  get recentExpenses() {
+    return this.items.slice(0, 5);
+  }
+
   async load() {
     this.isLoading = true;
     try {
@@ -32,14 +41,32 @@ export class ExpenseStore {
     }
   }
 
+  async update(id: string, dto: CreateExpenseDto) {
+    const index = this.items.findIndex((item) => item.id === id);
+    if (index === -1) return;
+
+    const updated = await expenseApi.update(id, dto);
+    runInAction(() => {
+      this.items[index] = updated;
+    });
+  }
+
   async remove(id: string) {
-    this.isLoading = true;
+    const index = this.items.findIndex((item) => item.id === id);
+    if (index === -1) throw new Error("Ошибка удаления: расход не найден");
+
+    const removed = this.items[index];
+    runInAction(() => {
+      this.items.splice(index, 1);
+    });
+
     try {
       await expenseApi.remove(id);
-    } finally {
+    } catch (error) {
       runInAction(() => {
-        this.isLoading = false;
+        this.items.splice(index, 0, removed);
       });
+      throw error;
     }
   }
 }
