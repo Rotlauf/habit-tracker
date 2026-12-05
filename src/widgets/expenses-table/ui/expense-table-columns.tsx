@@ -7,14 +7,7 @@ import {
 import ExpenseCategoryTag from "@/entities/expense/ui/ExpenseCategoryTag";
 import ExpenseRowActions from "@/entities/expense/ui/ExpenseRowActions";
 
-type ExpensesTableHandlers = {
-  onEdit?: (expense: Expense) => void;
-  onRemove?: (id: string) => void;
-};
-
-export const createExpensesTableColumns = ({
-  onEdit,
-}: ExpensesTableHandlers): ColumnsType<Expense> => [
+export const createExpensesTableColumns = (): ColumnsType<Expense> => [
   {
     title: "Дата",
     dataIndex: "date",
@@ -49,11 +42,6 @@ export const createExpensesTableColumns = ({
     key: "actions",
     width: 168,
     align: "right",
-    render: (_, expense) => (
-      <ExpenseRowActions
-        onEdit={onEdit ? () => onEdit(expense) : undefined}
-        id={expense.id}
-      />
-    ),
+    render: (_, expense) => <ExpenseRowActions expense={expense} />,
   },
 ];

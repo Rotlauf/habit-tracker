@@ -1,6 +1,6 @@
 import type { Rule } from "antd/es/form";
-import { MAX_DESCRIPTION_LENGTH } from "../lib/consts";
-export const addExpenseRules = {
+import { MAX_DESCRIPTION_LENGTH } from "@/entities/expense";
+export const expenseRules = {
   amount: [
     { required: true, message: "Укажите сумму" },
     { type: "number", min: 1, message: "Укажите сумму" },

@@ -1,13 +1,13 @@
 import { expenseStore } from "@/entities/expense";
 import { validateCreateExpense } from "@/entities/expense/lib/validate-create-expense";
-import { mapAddExpenseFormToDto } from "./map-form-to-dto";
-import type { AddExpenseFormValues } from "./add-expense-form.types";
+import { mapFormToDto } from "@/entities/expense/lib/map-expense-form-to-dto";
+import type { ExpenseFormValues } from "@/entities/expense";
 import { useState } from "react";
 
 export function useAddExpenseSubmit(onSuccess: () => void) {
   const [submitting, setSubmitting] = useState(false);
-  const submit = async (values: AddExpenseFormValues) => {
-    const dto = mapAddExpenseFormToDto(values);
+  const submit = async (values: ExpenseFormValues) => {
+    const dto = mapFormToDto(values);
     const domainErrors = validateCreateExpense(dto);
     if (domainErrors) return { ok: false, fieldErrors: domainErrors };
     setSubmitting(true);

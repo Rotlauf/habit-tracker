@@ -1,24 +1,17 @@
 import { RemoveExpenseButton } from "@/features/remove-expense";
-import { EditOutlined } from "@ant-design/icons";
-import { Button, Space } from "antd";
+import UpdateExpenseTrigger from "@/features/update-expense/ui/UpdateExpenseTrigger";
+import { Space } from "antd";
+import type { Expense } from "../model/types";
 
 type ExpenseRowActionsProps = {
-  onEdit?: () => void;
-  id: string;
+  expense: Expense;
 };
 
-const ExpenseRowActions = ({ onEdit, id }: ExpenseRowActionsProps) => {
+const ExpenseRowActions = ({ expense }: ExpenseRowActionsProps) => {
   return (
     <Space size="middle">
-      {onEdit && (
-        <Button
-          type="text"
-          icon={<EditOutlined />}
-          onClick={onEdit}
-          aria-label="Редактировать"
-        />
-      )}
-      <RemoveExpenseButton id={id} />
+      <UpdateExpenseTrigger expense={expense} />
+      <RemoveExpenseButton id={expense.id} />
     </Space>
   );
 };
