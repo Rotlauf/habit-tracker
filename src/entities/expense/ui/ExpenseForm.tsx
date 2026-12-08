@@ -105,7 +105,6 @@ export const ExpenseForm = ({
             type="primary"
             loading={isSubmitting}
             htmlType="submit"
-            onClick={() => form.submit()}
           >
             Сохранить
           </Button>
