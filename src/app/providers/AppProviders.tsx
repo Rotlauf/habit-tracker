@@ -1,21 +1,8 @@
-import { ConfigProvider } from "antd";
 import type { PropsWithChildren } from "react";
-
-const ROBOTO_STACK =
-  "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+import { ThemeProvider } from "./ThemeProvider";
 
 const AppProviders = ({ children }: PropsWithChildren) => (
-  <ConfigProvider
-    theme={{
-      token: {
-        fontFamily: ROBOTO_STACK,
-        fontSize: 14,
-        lineHeight: 1.5714,
-      },
-    }}
-  >
-    {children}
-  </ConfigProvider>
+  <ThemeProvider>{children}</ThemeProvider>
 );
 
 export default AppProviders;

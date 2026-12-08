@@ -1,12 +1,15 @@
 .header {
-  background-color: var(--color-background-secondary);
+  background-color: var(--header-bg);
   box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
   height: 64px;
   width: 100%;
+}
+
+.headerContent {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #fff;
+  height: 100%;
 }
 
 .title {
