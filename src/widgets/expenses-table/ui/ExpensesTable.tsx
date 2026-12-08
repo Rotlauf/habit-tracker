@@ -8,16 +8,12 @@ export type ExpensesTableProps = {
   expenses: Expense[];
   loading?: boolean;
   showHeader?: boolean;
-  onEdit?: (expense: Expense) => void;
-  onRemove?: (id: string) => void;
 };
 
 const ExpensesTable = ({
   expenses,
   loading,
   showHeader = true,
-  onEdit,
-  onRemove,
 }: ExpensesTableProps) => {
   return (
     <>
@@ -32,7 +28,7 @@ const ExpensesTable = ({
             loading={loading}
             showHeader={showHeader}
             dataSource={expenses}
-            columns={createExpensesTableColumns({ onEdit, onRemove })}
+            columns={createExpensesTableColumns()}
             scroll={{ x: true }}
             pagination={{ pageSize: 10, showSizeChanger: false }}
           />

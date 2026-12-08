@@ -1,4 +1,4 @@
-import { makeAutoObservable, runInAction } from "mobx/src/internal.js";
+import { makeAutoObservable, runInAction } from "mobx";
 import type { CreateExpenseDto, Expense } from "./types";
 import { expenseApi } from "../api/expense.api";
 

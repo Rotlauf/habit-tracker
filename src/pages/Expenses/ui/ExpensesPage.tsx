@@ -28,8 +28,6 @@ const ExpensesPage = observer(() => {
         <ExpensesTable
           expenses={filteredExpenses}
           loading={expenseStore.isLoading}
-          onEdit={() => {}}
-          onRemove={() => {}}
         />
       </div>
     </>
