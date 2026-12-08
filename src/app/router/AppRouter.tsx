@@ -2,7 +2,9 @@ import { ExpensesPage } from "@/pages/Expenses";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 const AppRouter = () => (
-  <BrowserRouter>
+  <BrowserRouter
+    basename={import.meta.env.BASE_URL.replace(/\/$/, "") || undefined}
+  >
     <Routes>
       <Route path="/" element={<Navigate to="/expenses" replace />} />
       <Route path="/expenses" element={<ExpensesPage />} />
