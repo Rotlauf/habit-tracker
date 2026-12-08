@@ -1,0 +1,17 @@
+.header {
+  background-color: var(--color-background-secondary);
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  height: 64px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0;
+}
