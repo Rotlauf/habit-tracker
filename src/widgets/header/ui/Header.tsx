@@ -6,8 +6,14 @@ export const Header = () => {
     <header className={styles.header}>
       <div className="container">
         <div className={styles.headerContent}>
-          <h2 className={styles.title}>Трекер привычек и расходов</h2>
-          <ThemeSwitcher />
+          <div className={styles.brand}>
+            <span className={styles.logo} aria-hidden />
+            <h2 className={styles.title}>Habit &amp; Expense Tracker</h2>
+          </div>
+          <div className={styles.actions}>
+            <span className={styles.themeLabel}>Тёмная тема</span>
+            <ThemeSwitcher />
+          </div>
         </div>
       </div>
     </header>

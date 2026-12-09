@@ -9,7 +9,7 @@ type ExpenseTotalProps = {
 export const ExpenseTotal = ({ amount }: ExpenseTotalProps) => {
   return (
     <Typography.Text strong className={styles.expenseTotal}>
-      Итого за период: {formatExpenseAmount(amount)}
+      Итого: {formatExpenseAmount(amount)}
     </Typography.Text>
   );
 };

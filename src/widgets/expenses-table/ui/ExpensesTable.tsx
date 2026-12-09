@@ -4,6 +4,7 @@ import { createExpensesTableColumns } from "./expense-table-columns";
 import { ExpenseTotal } from "@/entities/expense";
 import { sumOf } from "@/entities/expense/lib/sumOf";
 import { EXPENSES_TABLE_PAGE_SIZE } from "../lib/consts";
+import styles from "./ExpensesTable.module.scss";
 
 export type ExpensesTableProps = {
   expenses: Expense[];
@@ -17,7 +18,7 @@ const ExpensesTable = ({
   withPagination = true,
 }: ExpensesTableProps) => {
   return (
-    <>
+    <div className={styles.expensesTable}>
       {loading ? (
         <Skeleton active paragraph={{ rows: 5 }} />
       ) : expenses.length === 0 ? (
@@ -40,7 +41,7 @@ const ExpensesTable = ({
           <ExpenseTotal amount={sumOf(expenses)} />
         </>
       )}
-    </>
+    </div>
   );
 };
 export default ExpensesTable;

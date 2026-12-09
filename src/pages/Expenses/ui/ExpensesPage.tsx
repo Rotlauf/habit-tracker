@@ -6,7 +6,6 @@ import { ExpensesTable } from "@/widgets/expenses-table";
 import { observer } from "mobx-react-lite";
 import { useEffect } from "react";
 import styles from "./ExpensesPage.module.scss";
-import { Header } from "@/widgets/header";
 
 const ExpensesPage = observer(() => {
   const { filters, setFilters } = useExpenseFilters();
@@ -18,18 +17,15 @@ const ExpensesPage = observer(() => {
 
   return (
     <>
-      <Header />
-      <div className="container">
-        <div className={styles.header}>
-          <h1 className={styles.title}>Расходы</h1>
-          <AddExpenseTrigger />
-        </div>
-        <ExpenseFilters value={filters} onChange={setFilters} />
-        <ExpensesTable
-          expenses={filteredExpenses}
-          loading={expenseStore.isLoading}
-        />
+      <div className={styles.header}>
+        <h1 className={styles.title}>Расходы</h1>
+        <AddExpenseTrigger />
       </div>
+      <ExpenseFilters value={filters} onChange={setFilters} />
+      <ExpensesTable
+        expenses={filteredExpenses}
+        loading={expenseStore.isLoading}
+      />
     </>
   );
 });

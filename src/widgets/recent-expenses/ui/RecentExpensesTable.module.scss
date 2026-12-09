@@ -1,10 +1,19 @@
 .recentExpenses {
   width: 100%;
-  background-color: var(--color-background-secondary);
+  background-color: var(--element-bg);
+  padding: 20px 20px 0;
+  border-radius: 8px;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
 }

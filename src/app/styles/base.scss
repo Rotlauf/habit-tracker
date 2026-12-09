@@ -1,15 +1,23 @@
 :root,
 [data-theme="light"] {
-  --text: #171717;
+  --text: rgba(0, 0, 0, 0.88);
+  --text-secondary: rgba(0, 0, 0, 0.65);
   --element-bg: #fff;
   --border-color: #f0f0f0;
   --bg: #f5f5f5;
+  --brand-dot: #2563eb;
+  --nav-link-active: #2563eb;
+  --nav-link-hover: rgba(0, 0, 0, 0.88);
 }
 [data-theme="dark"] {
-  --text: #e8e8e8;
+  --text: rgba(255, 255, 255, 0.85);
+  --text-secondary: rgba(255, 255, 255, 0.65);
   --element-bg: #141414;
   --border-color: #303030;
   --bg: #000000;
+  --brand-dot: #3b82f6;
+  --nav-link-active: #60a5fa;
+  --nav-link-hover: rgba(255, 255, 255, 0.85);
 }
 
 body {
