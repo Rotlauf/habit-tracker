@@ -3,17 +3,18 @@ import type { Expense } from "@/entities/expense";
 import { createExpensesTableColumns } from "./expense-table-columns";
 import { ExpenseTotal } from "@/entities/expense";
 import { sumOf } from "@/entities/expense/lib/sumOf";
+import { EXPENSES_TABLE_PAGE_SIZE } from "../lib/consts";
 
 export type ExpensesTableProps = {
   expenses: Expense[];
   loading?: boolean;
-  showHeader?: boolean;
+  withPagination?: boolean;
 };
 
 const ExpensesTable = ({
   expenses,
   loading,
-  showHeader = true,
+  withPagination = true,
 }: ExpensesTableProps) => {
   return (
     <>
@@ -26,11 +27,15 @@ const ExpensesTable = ({
           <Table<Expense>
             rowKey="id"
             loading={loading}
-            showHeader={showHeader}
+            showHeader={true}
             dataSource={expenses}
             columns={createExpensesTableColumns()}
             scroll={{ x: true }}
-            pagination={{ pageSize: 10, showSizeChanger: false }}
+            pagination={
+              withPagination
+                ? { pageSize: EXPENSES_TABLE_PAGE_SIZE, showSizeChanger: false }
+                : false
+            }
           />
           <ExpenseTotal amount={sumOf(expenses)} />
         </>

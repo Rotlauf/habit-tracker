@@ -1,6 +1,7 @@
 import { makeAutoObservable, runInAction } from "mobx";
 import type { CreateExpenseDto, Expense } from "./types";
 import { expenseApi } from "../api/expense.api";
+import { compareExpenseDesc } from "../lib/copmare-expense-desc";
 
 export class ExpenseStore {
   items: Expense[] = [];
@@ -13,8 +14,15 @@ export class ExpenseStore {
 
   async add(dto: CreateExpenseDto) {
     const created = await expenseApi.create(dto);
+
     runInAction(() => {
-      this.items.push(created as Expense);
+      let index = this.items.length;
+      for (let i = 0; i < this.items.length; i++) {
+        if (compareExpenseDesc(created, this.items[i]) < 0) continue;
+        index = i;
+        break;
+      }
+      this.items.splice(index, 0, created);
     });
   }
 

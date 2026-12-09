@@ -1,6 +1,6 @@
 .header {
-  background-color: var(--header-bg);
-  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  background-color: var(--element-bg);
+  border-bottom: 1px solid var(--border-color);
   height: 64px;
   width: 100%;
 }

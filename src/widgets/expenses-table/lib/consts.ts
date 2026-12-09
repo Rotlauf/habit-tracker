@@ -1,0 +1,1 @@
+export const EXPENSES_TABLE_PAGE_SIZE = 10;

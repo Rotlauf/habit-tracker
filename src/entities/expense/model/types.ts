@@ -4,7 +4,7 @@ export interface Expense {
   date: string;
   category_id: CategoryId;
   description?: string;
-  createdAt: string;
+  created_at: string;
 }
 
 export interface CreateExpenseDto {
