@@ -30,6 +30,9 @@ export const EXPENSE_CATEGORIES = [
   { id: "food", label: "Продукты" },
   { id: "transport", label: "Транспорт" },
   { id: "cafe", label: "Кафе" },
+  { id: "health", label: "Здоровье" },
+  { id: "entertainment", label: "Развлечения" },
+  { id: "other", label: "Прочее" },
 ] as const;
 
 export type CategoryId = (typeof EXPENSE_CATEGORIES)[number]["id"];

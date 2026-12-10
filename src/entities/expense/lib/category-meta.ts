@@ -1,11 +1,12 @@
 import { EXPENSE_CATEGORIES, type CategoryId } from "../model/types";
 
-export type CategoryTagVariant = "green" | "blue" | "gold";
-
-const TAG_VARIANT: Record<CategoryId, CategoryTagVariant> = {
-  food: "green",
+const TAG_VARIANT: Record<CategoryId, string> = {
+  food: "magenta",
   transport: "blue",
   cafe: "gold",
+  health: "green",
+  entertainment: "red",
+  other: "purple",
 };
 
 export const getCategoryMeta = (categoryId: CategoryId) => {
