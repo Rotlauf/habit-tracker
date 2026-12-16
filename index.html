@@ -11,8 +11,31 @@
       rel="stylesheet"
     />
     <title>habit-tracker</title>
-    <script type="module" crossorigin src="/habit-tracker/assets/index-Bh3FdKkx.js"></script>
-    <link rel="stylesheet" crossorigin href="/habit-tracker/assets/index-BcdLxt76.css">
+    <!-- GitHub Pages: restore route after 404.html redirect -->
+    <script>
+      (function (location) {
+        if (location.search[1] === "/") {
+          var decoded = location.search
+            .slice(1)
+            .split("&")
+            .map(function (segment) {
+              return segment.replace(/~and~/g, "&");
+            })
+            .join("?")
+            .split("?");
+          window.history.replaceState(
+            null,
+            null,
+            location.pathname.slice(0, -1) +
+              decoded[0] +
+              (decoded[1] ? "?" + decoded[1] : "") +
+              location.hash,
+          );
+        }
+      })(window.location);
+    </script>
+    <script type="module" crossorigin src="/habit-tracker/assets/index-CnnWTB3k.js"></script>
+    <link rel="stylesheet" crossorigin href="/habit-tracker/assets/index-CZlXoKC9.css">
   </head>
   <body>
     <div id="root"></div>
