@@ -1,8 +1,7 @@
 import type { HabitStatus, HabitWeekView } from "@/entities/habit";
-import { EditOutlined } from "@ant-design/icons";
-import { Button } from "antd";
 import styles from "./HabitCard.module.scss";
 import { RemoveHabitButton } from "@/features/remove-habit";
+import { UpdateHabitTrigger } from "@/features/update-habit/ui/UpdateHabitTrigger";
 
 const WEEK_DAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"] as const;
 
@@ -44,13 +43,7 @@ export default function HabitCard({ item }: HabitCardProps) {
       <div className={styles.header}>
         <h3 className={styles.title}>{item.habit.title}</h3>
         <div className={styles.actions}>
-          <Button
-            type="text"
-            size="small"
-            icon={<EditOutlined />}
-            aria-label="Редактировать привычку"
-            onClick={() => {}}
-          />
+          <UpdateHabitTrigger habit={item.habit} />
           <RemoveHabitButton id={item.habit.id} />
         </div>
       </div>

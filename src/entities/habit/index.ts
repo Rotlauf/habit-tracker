@@ -3,6 +3,7 @@ export type {
   HabitStatus,
   HabitFormValues,
   HabitWeekView,
+  CreateHabitDto,
 } from "./model/types";
 export { habitStore } from "./model/store";
 export { habitRules } from "./model/habit-rules";

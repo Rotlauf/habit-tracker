@@ -11,21 +11,21 @@ export const habitApi = {
     return data ?? [];
   },
 
-  async create(habit: CreateHabitDto): Promise<Habit> {
+  async create(dto: CreateHabitDto): Promise<Habit> {
     const { data, error } = await supabase
       .from("habits")
-      .insert(habit)
+      .insert(dto)
       .select()
       .single();
     if (error) throw error;
     return data ?? [];
   },
 
-  async update(habit: Habit): Promise<Habit> {
+  async update(id: string, dto: CreateHabitDto): Promise<Habit> {
     const { data, error } = await supabase
       .from("habits")
-      .update(habit)
-      .eq("id", habit.id)
+      .update(dto)
+      .eq("id", id)
       .select()
       .single();
     if (error) throw error;

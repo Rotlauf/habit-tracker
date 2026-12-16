@@ -18,7 +18,7 @@ export function RemoveHabitButton({ id }: RemoveHabitButtonProps) {
           title: "Удалить привычку?",
           onOk: () => {
             removeHabit(id)
-              .then(() => message.success("Привычка успешно удалён"))
+              .then(() => message.success("Привычка успешно удалена"))
               .catch(() => message.error("Не удалось удалить привычку"));
           },
         });

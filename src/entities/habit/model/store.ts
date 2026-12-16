@@ -1,4 +1,4 @@
-import { makeAutoObservable, runInAction } from "mobx/src/internal.js";
+import { makeAutoObservable, runInAction } from "mobx";
 import type {
   CreateHabitDto,
   Habit,
@@ -58,6 +58,18 @@ export class HabitStore {
     const newHabit = await habitApi.create(habit);
     runInAction(() => {
       this.habits.unshift(newHabit);
+    });
+  }
+
+  async update(id: string, dto: CreateHabitDto) {
+    console.log(222222222);
+
+    const index = this.habits.findIndex((item) => item.id === id);
+    if (index === -1) throw new Error("Ошибка обновления: привычка не найдена");
+
+    const updated = await habitApi.update(id, dto);
+    runInAction(() => {
+      this.habits[index] = updated;
     });
   }
 

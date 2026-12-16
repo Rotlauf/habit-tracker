@@ -1,4 +1,4 @@
-import type { CreateHabitDto, HabitFormValues } from "../model/types";
+import type { HabitFormValues, CreateHabitDto } from "../model/types";
 
 export function mapHabitFormToDto(values: HabitFormValues): CreateHabitDto {
   return {
