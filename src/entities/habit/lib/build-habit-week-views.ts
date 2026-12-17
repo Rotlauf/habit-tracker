@@ -5,6 +5,7 @@ import type {
   WeekCompletion,
 } from "../model/types";
 import type { WeekRange } from "./week-range";
+import { formatDateISO, weekDayIndexFromDateString } from "./week-range";
 
 export function buildHabitWeekViews(
   habits: Habit[],
@@ -16,15 +17,16 @@ export function buildHabitWeekViews(
     const weekCompletion: WeekCompletion = Array(7).fill(
       "pending",
     ) as WeekCompletion;
+    const weekStart = formatDateISO(weekRange.startDate);
+    const weekEnd = formatDateISO(weekRange.endDate);
     for (const completion of completions) {
       if (
-        new Date(completion.date) >= weekRange.startDate &&
-        new Date(completion.date) <= weekRange.endDate
+        completion.habit_id === habit.id &&
+        completion.date >= weekStart &&
+        completion.date <= weekEnd
       ) {
-        if (completion.habit_id === habit.id) {
-          weekCompletion[new Date(completion.date).getDay()] =
-            completion.status;
-        }
+        weekCompletion[weekDayIndexFromDateString(completion.date)] =
+          completion.status;
       }
     }
     habitWeekViews.push({

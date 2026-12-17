@@ -8,5 +8,10 @@ export type {
 export { habitStore } from "./model/store";
 export { habitRules } from "./model/habit-rules";
 export type { WeekRange } from "./lib/week-range";
-export { getWeekRange } from "./lib/week-range";
+export {
+  formatDateISO,
+  getMondayBasedWeekDates,
+  getWeekRange,
+  weekDayIndexFromDateString,
+} from "./lib/week-range";
 export { buildHabitWeekViews } from "./lib/build-habit-week-views";

@@ -1,7 +1,14 @@
-import type { HabitStatus, HabitWeekView } from "@/entities/habit";
+import {
+  formatDateISO,
+  getMondayBasedWeekDates,
+  type HabitStatus,
+  type HabitWeekView,
+  weekDayIndexFromDateString,
+} from "@/entities/habit";
 import styles from "./HabitCard.module.scss";
 import { RemoveHabitButton } from "@/features/remove-habit";
 import { UpdateHabitTrigger } from "@/features/update-habit/ui/UpdateHabitTrigger";
+import { ChangeHabitComplitionButton } from "@/features/change-habit-complition";
 
 const WEEK_DAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"] as const;
 
@@ -13,11 +20,6 @@ const FOOTER_BY_STATUS: Record<
   pending: { text: "Ожидает выполнения", className: styles.footerMuted },
   missed: { text: "Пропущено сегодня", className: styles.footerError },
 };
-
-function getMondayBasedDayIndex(date = new Date()): number {
-  const day = date.getDay();
-  return day === 0 ? 6 : day - 1;
-}
 
 function formatStreakDays(count: number): string {
   const mod10 = count % 10;
@@ -34,8 +36,9 @@ interface HabitCardProps {
 }
 
 export default function HabitCard({ item }: HabitCardProps) {
-  const todayStatus =
-    item.week_completion[getMondayBasedDayIndex()] ?? "pending";
+  const weekDates = getMondayBasedWeekDates();
+  const todayIndex = weekDayIndexFromDateString(formatDateISO(new Date()));
+  const todayStatus = item.week_completion[todayIndex] ?? "pending";
   const footer = FOOTER_BY_STATUS[todayStatus];
 
   return (
@@ -53,29 +56,16 @@ export default function HabitCard({ item }: HabitCardProps) {
           ? "Серия прервана"
           : `Серия · ${formatStreakDays(item.streak)}`}
       </span>
-
       <div className={styles.week}>
         {WEEK_DAYS.map((label, index) => {
-          const status = item.week_completion[index];
           return (
             <div key={label} className={styles.day}>
               <span className={styles.dayLabel}>{label}</span>
-              <button
-                type="button"
-                className={[
-                  styles.dayMark,
-                  status === "done" && styles.dayMarkDone,
-                  status === "missed" && styles.dayMarkMissed,
-                  status === "pending" && styles.dayMarkPending,
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-                aria-label={`${label}, ${status}`}
-                onClick={() => {}}
-              >
-                {status === "done" && <span aria-hidden>✓</span>}
-                {status === "missed" && <span aria-hidden>−</span>}
-              </button>
+              <ChangeHabitComplitionButton
+                status={item.week_completion[index]}
+                id={item.habit.id}
+                date={weekDates[index]}
+              />
             </div>
           );
         })}
