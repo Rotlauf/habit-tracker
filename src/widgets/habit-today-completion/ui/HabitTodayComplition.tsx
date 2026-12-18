@@ -39,7 +39,11 @@ export const HabitTodayComplition = observer(() => {
             size={72}
             strokeWidth={5}
             strokeColor="var(--nav-link-active)"
-        
+            styles={{
+              indicator: {
+                fontWeight: 700,
+              },
+            }}
           />
         </div>
       )}
