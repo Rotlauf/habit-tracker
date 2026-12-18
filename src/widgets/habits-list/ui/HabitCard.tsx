@@ -9,6 +9,7 @@ import styles from "./HabitCard.module.scss";
 import { RemoveHabitButton } from "@/features/remove-habit";
 import { UpdateHabitTrigger } from "@/features/update-habit/ui/UpdateHabitTrigger";
 import { ChangeHabitComplitionButton } from "@/features/change-habit-complition";
+import { Tag } from "antd";
 
 const WEEK_DAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"] as const;
 
@@ -50,12 +51,17 @@ export default function HabitCard({ item }: HabitCardProps) {
           <RemoveHabitButton id={item.habit.id} />
         </div>
       </div>
-
-      <span className={item.streakBroken ? styles.tagError : styles.tagWarning}>
+      <Tag
+        className={`${styles.streakTag} ${
+          item.streakBroken ? styles.tagError : styles.tagWarning
+        }`}
+        color={item.streakBroken ? "error" : "gold"}
+        variant="outlined"
+      >
         {item.streakBroken
           ? "Серия прервана"
           : `Серия · ${formatStreakDays(item.streak)}`}
-      </span>
+      </Tag>
       <div className={styles.week}>
         {WEEK_DAYS.map((label, index) => {
           return (

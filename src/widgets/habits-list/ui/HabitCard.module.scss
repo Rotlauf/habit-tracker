@@ -33,14 +33,17 @@
   flex-shrink: 0;
 }
 
-.tagWarning,
-.tagError {
+.streakTag {
   align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
   padding: 1px 8px;
   font-size: 12px;
+  font-weight: 400;
   line-height: 20px;
-  border-radius: var(--border-radius-small);
-  border: 1px solid;
+  white-space: nowrap;
+  border-radius: 2px;
 }
 
 .tagWarning {
@@ -50,7 +53,7 @@
 }
 
 .tagError {
-  color: #cf1322;
+  color: var(--habit-error-text);
   background: #fff1f0;
   border-color: #ffa39e;
 }
@@ -80,7 +83,7 @@
   margin: 0;
   font-size: 14px;
   line-height: 20px;
-  color: #237804;
+  color: var(--habit-success-text);
 }
 
 .footerMuted {
@@ -94,5 +97,5 @@
   margin: 0;
   font-size: 14px;
   line-height: 20px;
-  color: #cf1322;
+  color: var(--habit-error-text);
 }

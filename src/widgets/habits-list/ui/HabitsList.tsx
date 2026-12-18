@@ -19,8 +19,6 @@ export const HabitsList = ({ items, isLoading }: HabitsListProps) => {
   if (items.length === 0) {
     return <Empty description="Нет привычек" />;
   }
-
-  console.log(getWeekRange(new Date()));
   return (
     <div className={styles.wrapper}>
       <div className={styles.header}>

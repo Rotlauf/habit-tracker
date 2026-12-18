@@ -14,18 +14,18 @@
 }
 
 .dayMarkDone {
-  color: #fff;
+  color: var(--habit-done-fg);
   background: var(--brand-dot);
   border: 1px solid var(--brand-dot);
 }
 
 .dayMarkMissed {
-  color: #cf1322;
-  background: #fff2f0;
-  border: 1px solid #ffccc7;
+  color: var(--habit-missed-fg);
+  background: var(--habit-missed-bg);
+  border: 1px solid var(--habit-missed-border);
 }
 
 .dayMarkPending {
   background: var(--element-bg);
-  border: 1px solid #d9d9d9;
+  border: 1px solid var(--habit-pending-border);
 }
