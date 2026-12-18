@@ -15,3 +15,9 @@ export {
   weekDayIndexFromDateString,
 } from "./lib/week-range";
 export { buildHabitWeekViews } from "./lib/build-habit-week-views";
+export { countComplitedToday } from "./lib/count-complited-today";
+export {
+  formatStreakUnit,
+  getBestStreak,
+  type BestStreak,
+} from "./lib/get-best-streak";
