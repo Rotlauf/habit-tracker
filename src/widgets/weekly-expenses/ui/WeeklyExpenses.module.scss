@@ -1,0 +1,12 @@
+.trendUp,
+.trendDown {
+  font-weight: 500;
+}
+
+.trendUp {
+  color: var(--error-text);
+}
+
+.trendDown {
+  color: var(--success-text);
+}

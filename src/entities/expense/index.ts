@@ -9,3 +9,8 @@ export { mapFormToDto } from "./lib/map-expense-form-to-dto";
 export type { ExpenseFormValues } from "./model/expense-form.types";
 export { MAX_DESCRIPTION_LENGTH } from "./model/constants";
 export { mapExpenseToFormValues } from "./lib/map-expense-to-form";
+export { formatExpenseAmount } from "./lib/format";
+export {
+  getWeeklyExpensesSummary,
+  type WeeklyExpensesSummary,
+} from "./lib/get-weekly-expenses-summary";
