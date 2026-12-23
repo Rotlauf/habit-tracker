@@ -1,3 +1,4 @@
+import { formatDateISO } from "@/entities/habit";
 import type { Expense } from "../model/types";
 
 const WEEK_DAYS = 7;
@@ -8,13 +9,6 @@ export type WeeklyExpensesSummary = {
   /** null, когда за прошлую неделю трат не было и сравнивать не с чем. */
   changePercent: number | null;
 };
-
-function toLocalISO(date: Date): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
 
 function shiftDays(date: Date, delta: number): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + delta);
@@ -31,10 +25,10 @@ export function getWeeklyExpensesSummary(
   items: Expense[],
   asOf = new Date(),
 ): WeeklyExpensesSummary {
-  const currentTo = toLocalISO(asOf);
-  const currentFrom = toLocalISO(shiftDays(asOf, -(WEEK_DAYS - 1)));
-  const previousTo = toLocalISO(shiftDays(asOf, -WEEK_DAYS));
-  const previousFrom = toLocalISO(shiftDays(asOf, -(WEEK_DAYS * 2 - 1)));
+  const currentTo = formatDateISO(asOf);
+  const currentFrom = formatDateISO(shiftDays(asOf, -(WEEK_DAYS - 1)));
+  const previousTo = formatDateISO(shiftDays(asOf, -WEEK_DAYS));
+  const previousFrom = formatDateISO(shiftDays(asOf, -(WEEK_DAYS * 2 - 1)));
 
   const total = sumBetween(items, currentFrom, currentTo);
   const previousTotal = sumBetween(items, previousFrom, previousTo);
