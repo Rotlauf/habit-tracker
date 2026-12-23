@@ -4,6 +4,7 @@ import type {
   HabitWeekView,
   WeekCompletion,
 } from "../model/types";
+import { calculateHabitStreak } from "./calculate-habit-streak";
 import type { WeekRange } from "./week-range";
 import { formatDateISO, weekDayIndexFromDateString } from "./week-range";
 
@@ -29,11 +30,16 @@ export function buildHabitWeekViews(
           completion.status;
       }
     }
+    const habitCompletions = completions.filter(
+      (completion) => completion.habit_id === habit.id,
+    );
+    const { streak, streakBroken } = calculateHabitStreak(habitCompletions);
+
     habitWeekViews.push({
       habit,
       week_completion: weekCompletion,
-      streak: 0,
-      streakBroken: false,
+      streak,
+      streakBroken,
     });
   }
   return habitWeekViews;

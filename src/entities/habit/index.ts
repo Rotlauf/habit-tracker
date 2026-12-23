@@ -17,6 +17,10 @@ export {
 export { buildHabitWeekViews } from "./lib/build-habit-week-views";
 export { countComplitedToday } from "./lib/count-complited-today";
 export {
+  calculateHabitStreak,
+  STREAK_HISTORY_DAYS,
+} from "./lib/calculate-habit-streak";
+export {
   formatStreakUnit,
   getBestStreak,
   type BestStreak,

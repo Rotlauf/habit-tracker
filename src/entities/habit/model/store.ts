@@ -8,6 +8,7 @@ import type {
 import { habitApi } from "../api/habit.api";
 import { habitCompletionApi } from "../api/habitCompletion.api";
 import { buildHabitWeekViews } from "../lib/build-habit-week-views";
+import { STREAK_HISTORY_DAYS } from "../lib/calculate-habit-streak";
 import { getWeekRange } from "../lib/week-range";
 import { message } from "antd";
 
@@ -68,9 +69,9 @@ export class HabitStore {
   }
 
   async getHabitCompletions() {
-    const habitCompletions = await habitCompletionApi.getAll(
-      getWeekRange(new Date()),
-    );
+    const since = new Date();
+    since.setDate(since.getDate() - STREAK_HISTORY_DAYS);
+    const habitCompletions = await habitCompletionApi.getSince(since);
     runInAction(() => {
       this.habitCompletions = habitCompletions;
     });
