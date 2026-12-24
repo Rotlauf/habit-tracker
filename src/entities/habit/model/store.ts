@@ -48,8 +48,12 @@ export class HabitStore {
     try {
       await this.getHabits();
       await this.getHabitCompletions();
+    } catch {
+      message.error("Не удалось загрузить привычки");
     } finally {
-      this.isHabitWeekViewsLoading = false;
+      runInAction(() => {
+        this.isHabitWeekViewsLoading = false;
+      });
     }
   }
 

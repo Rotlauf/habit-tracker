@@ -7,7 +7,8 @@ export function useChangeHabitComplition() {
       date: string,
       status: "done" | "missed" | "pending",
     ) => {
-      habitStore.changeHabitComplition(id, date, status);
+      // Store сам откатывает отметку и показывает ошибку.
+      habitStore.changeHabitComplition(id, date, status).catch(() => {});
     },
   };
 }

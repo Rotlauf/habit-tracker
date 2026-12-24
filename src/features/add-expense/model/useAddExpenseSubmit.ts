@@ -9,14 +9,14 @@ export function useAddExpenseSubmit(onSuccess: () => void) {
   const submit = async (values: ExpenseFormValues) => {
     const dto = mapFormToDto(values);
     const domainErrors = validateCreateExpense(dto);
-    if (domainErrors) return { ok: false, fieldErrors: domainErrors };
+    if (domainErrors) return { ok: false as const, fieldErrors: domainErrors };
     setSubmitting(true);
     try {
       await expenseStore.add(dto);
       onSuccess();
       return { ok: true as const };
     } catch {
-      return { ok: false as const };
+      return { ok: false as const, error: "Не удалось добавить трату" };
     } finally {
       setSubmitting(false);
     }

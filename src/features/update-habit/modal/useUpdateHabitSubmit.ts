@@ -16,7 +16,7 @@ export function useUpdateHabitSubmit({
   const submit = async (values: HabitFormValues) => {
     const dto = mapHabitFormToDto(values);
     const domainErrors = validateCreateHabit(dto);
-    if (domainErrors) return { ok: false, fieldErrors: domainErrors };
+    if (domainErrors) return { ok: false as const, fieldErrors: domainErrors };
     setSubmitting(true);
     try {
       await habitStore.update(id, dto);

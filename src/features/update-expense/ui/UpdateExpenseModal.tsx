@@ -6,6 +6,7 @@ import {
   type ExpenseFormValues,
 } from "@/entities/expense";
 import { ExpenseForm } from "@/entities/expense/ui/ExpenseForm";
+import { showSubmitFailure } from "@/shared/lib/form";
 
 export type UpdateExpenseModalProps = {
   open: boolean;
@@ -18,18 +19,18 @@ export const UpdateExpenseModal = ({
   onClose,
   expense,
 }: UpdateExpenseModalProps) => {
-  const { submit, submitting } = useUpdateExpenseSubmit({
-    expenseId: expense.id,
-    onSuccess: onClose,
-  });
   const [form] = Form.useForm<ExpenseFormValues>();
   const onCloseForm = () => {
     form.resetFields();
     onClose();
   };
+  const { submit, submitting } = useUpdateExpenseSubmit({
+    expenseId: expense.id,
+    onSuccess: onCloseForm,
+  });
   const onFinish = async (values: ExpenseFormValues) => {
-    await submit(values);
-    onCloseForm();
+    const result = await submit(values);
+    if (!result.ok) showSubmitFailure(form, result);
   };
 
   return (

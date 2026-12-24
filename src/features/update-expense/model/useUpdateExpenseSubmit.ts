@@ -17,14 +17,14 @@ export function useUpdateExpenseSubmit({
   const submit = async (values: ExpenseFormValues) => {
     const dto = mapFormToDto(values);
     const domainErrors = validateCreateExpense(dto);
-    if (domainErrors) return { ok: false, fieldErrors: domainErrors };
+    if (domainErrors) return { ok: false as const, fieldErrors: domainErrors };
     setSubmitting(true);
     try {
       await expenseStore.update(expenseId, dto);
       onSuccess?.();
       return { ok: true as const };
     } catch {
-      return { ok: false as const, error: "Failed to update expense" };
+      return { ok: false as const, error: "Не удалось обновить трату" };
     } finally {
       setSubmitting(false);
     }

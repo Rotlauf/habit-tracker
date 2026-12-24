@@ -16,10 +16,16 @@ export const ExpenseFilters = ({ value, onChange }: ExpenseFiltersProps) => {
       <div>
         <DatePicker.RangePicker
           placeholder={["Начало", "Конец"]}
-          onChange={(v) =>
+          onChange={(range) =>
             onChange({
               ...value,
-              period: v as unknown as [Date, Date],
+              period:
+                range?.[0] && range[1]
+                  ? [
+                      range[0].format("YYYY-MM-DD"),
+                      range[1].format("YYYY-MM-DD"),
+                    ]
+                  : null,
             })
           }
         />

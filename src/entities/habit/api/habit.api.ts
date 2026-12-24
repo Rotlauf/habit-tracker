@@ -18,7 +18,7 @@ export const habitApi = {
       .select()
       .single();
     if (error) throw error;
-    return data ?? [];
+    return data;
   },
 
   async update(id: string, dto: CreateHabitDto): Promise<Habit> {
@@ -29,7 +29,7 @@ export const habitApi = {
       .select()
       .single();
     if (error) throw error;
-    return data ?? [];
+    return data;
   },
 
   async remove(id: string): Promise<void> {

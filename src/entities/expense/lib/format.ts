@@ -1,8 +1,4 @@
-const dateFormatter = new Intl.DateTimeFormat("ru-RU", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-});
+import dayjs from "dayjs";
 
 const amountFormatter = new Intl.NumberFormat("ru-RU", {
   style: "currency",
@@ -11,7 +7,7 @@ const amountFormatter = new Intl.NumberFormat("ru-RU", {
 });
 
 export const formatExpenseDate = (date: string) =>
-  dateFormatter.format(new Date(date));
+  dayjs(date).format("DD.MM.YYYY");
 
 export const formatExpenseAmount = (amount: number) =>
   amountFormatter.format(amount);

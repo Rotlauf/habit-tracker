@@ -36,6 +36,6 @@ export const habitCompletionApi = {
       .select()
       .single();
     if (error) throw error;
-    return data ?? null;
+    return data;
   },
 };

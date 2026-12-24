@@ -2,6 +2,7 @@ import type { HabitFormValues } from "@/entities/habit";
 import { useAddHabitSubmit } from "../model/useAddHabitSubmit";
 import { Form, Modal } from "antd";
 import { HabitForm } from "@/entities/habit/ui/HabitForm";
+import { showSubmitFailure } from "@/shared/lib/form";
 
 interface AddHabitModalProps {
   open: boolean;
@@ -9,15 +10,15 @@ interface AddHabitModalProps {
 }
 
 export const AddHabitModal = ({ open, onClose }: AddHabitModalProps) => {
-  const { submit, submitting } = useAddHabitSubmit(onClose);
   const [form] = Form.useForm<HabitFormValues>();
   const onCloseForm = () => {
     form.resetFields();
     onClose();
   };
+  const { submit, submitting } = useAddHabitSubmit(onCloseForm);
   const onFinish = async (values: HabitFormValues) => {
-    await submit(values);
-    onCloseForm();
+    const result = await submit(values);
+    if (!result.ok) showSubmitFailure(form, result);
   };
 
   return (

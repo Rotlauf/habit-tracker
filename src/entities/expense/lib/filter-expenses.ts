@@ -1,10 +1,12 @@
 import type { Expense, ExpenseFiltersType } from "../model/types";
 
-const matchesPeriod = (expense: Expense, period: [Date, Date] | null) => {
+const matchesPeriod = (
+  expense: Expense,
+  period: ExpenseFiltersType["period"],
+) => {
   if (!period) return true;
-  return (
-    new Date(expense.date) >= period[0] && new Date(expense.date) <= period[1]
-  );
+  const date = expense.date.slice(0, 10);
+  return date >= period[0] && date <= period[1];
 };
 
 const matchesCategory = (expense: Expense, categoryId: string | undefined) => {

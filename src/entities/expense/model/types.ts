@@ -21,7 +21,8 @@ export interface ExpenseFilter {
 }
 
 export type ExpenseFiltersType = {
-  period: [Date, Date] | null;
+  /** Включительные границы в формате `YYYY-MM-DD`. */
+  period: [string, string] | null;
   categoryId: string | undefined;
   query: string | undefined;
 };

@@ -3,6 +3,7 @@ import { HabitForm } from "@/entities/habit/ui/HabitForm";
 import { Form, Modal } from "antd";
 import { useUpdateHabitSubmit } from "../modal/useUpdateHabitSubmit";
 import { mapHabitToFormValues } from "@/entities/habit/lib/map-habit-to-form";
+import { showSubmitFailure } from "@/shared/lib/form";
 
 interface UpdateHabitModalProps {
   open: boolean;
@@ -15,28 +16,34 @@ export function UpdateHabitModal({
   onClose,
   habit,
 }: UpdateHabitModalProps) {
-  const { submit, submitting } = useUpdateHabitSubmit({ id: habit.id });
   const [form] = Form.useForm<HabitFormValues>();
   const onCloseForm = () => {
     form.resetFields();
     onClose();
   };
+  const { submit, submitting } = useUpdateHabitSubmit({
+    id: habit.id,
+    onSuccess: onCloseForm,
+  });
   const onFinish = async (values: HabitFormValues) => {
-    await submit(values);
-    onCloseForm();
+    const result = await submit(values);
+    if (!result.ok) showSubmitFailure(form, result);
   };
   return (
     <Modal
       open={open}
-      onCancel={() => onClose()}
+      onCancel={onCloseForm}
       title="Редактирование привычки"
+      width={480}
+      centered
+      destroyOnHidden
       footer={null}
     >
       <HabitForm
         form={form}
         onFinish={onFinish}
         isSubmitting={submitting}
-        onCancel={onClose}
+        onCancel={onCloseForm}
         initialValues={mapHabitToFormValues(habit)}
       />
     </Modal>
