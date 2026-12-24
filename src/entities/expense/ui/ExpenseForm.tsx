@@ -44,6 +44,20 @@ export const ExpenseForm = ({
           <Form.Item name="amount" noStyle rules={expenseRules.amount}>
             <InputNumber
               min={1}
+              precision={0}
+              inputMode="numeric"
+              onKeyDown={(event) => {
+                const isChar = event.key.length === 1;
+                const isShortcut = event.ctrlKey || event.metaKey;
+                if (isChar && !isShortcut && !/\d/.test(event.key)) {
+                  event.preventDefault();
+                }
+              }}
+              onPaste={(event) => {
+                if (/\D/.test(event.clipboardData.getData("text"))) {
+                  event.preventDefault();
+                }
+              }}
               variant="borderless"
               controls={false}
               placeholder="Введите сумму"
