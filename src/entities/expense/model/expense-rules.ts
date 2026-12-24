@@ -1,5 +1,5 @@
 import type { Rule } from "antd/es/form";
-import { MAX_DESCRIPTION_LENGTH } from "@/entities/expense";
+import { MAX_DESCRIPTION_LENGTH } from "./constants";
 export const expenseRules = {
   amount: [
     { required: true, message: "Укажите сумму" },
@@ -10,6 +10,6 @@ export const expenseRules = {
   ] satisfies Rule[],
   date: [{ required: true, message: "Укажите дату" }] satisfies Rule[],
   description: [
-    { max: MAX_DESCRIPTION_LENGTH, message: "Не больше 100 символов" },
+    { max: MAX_DESCRIPTION_LENGTH, message: `Не больше ${MAX_DESCRIPTION_LENGTH} символов` },
   ] satisfies Rule[],
 };

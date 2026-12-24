@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import styles from "./AppNav.module.scss";
 
 const NAV_ITEMS = [
-  { to: "/dashbord", label: "Обзор", end: true },
+  { to: "/dashboard", label: "Обзор", end: true },
   { to: "/expenses", label: "Расходы" },
   { to: "/habits", label: "Привычки" },
 ] as const;

@@ -1,16 +1,18 @@
-import { getFiltered } from "@/entities/expense";
-import { expenseStore } from "@/entities/expense";
+import { expenseStore, getFiltered } from "@/entities/expense";
 import { AddExpenseTrigger } from "@/features/add-expense";
-import { useExpenseFilters, ExpenseFilters } from "@/features/filter-expenses";
+import { ExpenseFilters, useExpenseFilters } from "@/features/filter-expenses";
 import { ExpensesTable } from "@/widgets/expenses-table";
+import { message } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect } from "react";
 import styles from "./ExpensesPage.module.scss";
 
-const ExpensesPage = observer(() => {
+export const ExpensesPage = observer(() => {
   const { filters, setFilters } = useExpenseFilters();
   useEffect(() => {
-    expenseStore.ensureLoaded();
+    expenseStore
+      .ensureLoaded()
+      .catch(() => message.error("Не удалось загрузить траты"));
   }, []);
 
   const filteredExpenses = getFiltered(expenseStore.items, filters);
@@ -29,5 +31,3 @@ const ExpensesPage = observer(() => {
     </>
   );
 });
-
-export default ExpensesPage;

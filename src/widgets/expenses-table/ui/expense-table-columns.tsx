@@ -1,11 +1,11 @@
 import type { ColumnsType } from "antd/es/table";
-import type { Expense } from "@/entities/expense/model/types";
 import {
+  ExpenseCategoryTag,
   formatExpenseAmount,
   formatExpenseDate,
-} from "@/entities/expense/lib/format";
-import ExpenseCategoryTag from "@/entities/expense/ui/ExpenseCategoryTag";
-import ExpenseRowActions from "@/entities/expense/ui/ExpenseRowActions";
+  type Expense,
+} from "@/entities/expense";
+import { ExpenseRowActions } from "./ExpenseRowActions";
 
 export const createExpensesTableColumns = (): ColumnsType<Expense> => [
   {

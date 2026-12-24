@@ -8,7 +8,7 @@ export const Header = () => {
         <div className={styles.headerContent}>
           <div className={styles.brand}>
             <span className={styles.logo} aria-hidden />
-            <h2 className={styles.title}>Трекер привычек и расходов</h2>
+            <span className={styles.title}>Трекер привычек и расходов</span>
           </div>
           <div className={styles.actions}>
             <span className={styles.themeLabel}>Тёмная тема</span>

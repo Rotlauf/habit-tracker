@@ -1,15 +1,18 @@
 import {
-  formatDateISO,
-  getMondayBasedWeekDates,
+  formatStreakUnit,
   type HabitStatus,
   type HabitWeekView,
-  weekDayIndexFromDateString,
 } from "@/entities/habit";
-import styles from "./HabitCard.module.scss";
+import { ChangeHabitCompletionButton } from "@/features/change-habit-completion";
 import { RemoveHabitButton } from "@/features/remove-habit";
-import { UpdateHabitTrigger } from "@/features/update-habit/ui/UpdateHabitTrigger";
-import { ChangeHabitComplitionButton } from "@/features/change-habit-complition";
+import { UpdateHabitTrigger } from "@/features/update-habit";
+import {
+  formatDateISO,
+  getMondayBasedWeekDates,
+  weekDayIndexFromDateString,
+} from "@/shared/lib/date";
 import { Tag } from "antd";
+import styles from "./HabitCard.module.scss";
 
 const WEEK_DAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"] as const;
 
@@ -22,21 +25,11 @@ const FOOTER_BY_STATUS: Record<
   missed: { text: "Пропущено сегодня", className: styles.footerError },
 };
 
-function formatStreakDays(count: number): string {
-  const mod10 = count % 10;
-  const mod100 = count % 100;
-  if (mod10 === 1 && mod100 !== 11) return `${count} день`;
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
-    return `${count} дня`;
-  }
-  return `${count} дней`;
-}
-
-interface HabitCardProps {
+type HabitCardProps = {
   item: HabitWeekView;
-}
+};
 
-export default function HabitCard({ item }: HabitCardProps) {
+export function HabitCard({ item }: HabitCardProps) {
   const weekDates = getMondayBasedWeekDates();
   const todayIndex = weekDayIndexFromDateString(formatDateISO(new Date()));
   const todayStatus = item.week_completion[todayIndex] ?? "pending";
@@ -45,7 +38,7 @@ export default function HabitCard({ item }: HabitCardProps) {
   return (
     <article className={styles.card}>
       <div className={styles.header}>
-        <h3 className={styles.title}>{item.habit.title}</h3>
+        <h2 className={styles.title}>{item.habit.title}</h2>
         <div className={styles.actions}>
           <UpdateHabitTrigger habit={item.habit} />
           <RemoveHabitButton id={item.habit.id} />
@@ -60,21 +53,19 @@ export default function HabitCard({ item }: HabitCardProps) {
       >
         {item.streakBroken
           ? "Серия прервана"
-          : `Серия · ${formatStreakDays(item.streak)}`}
+          : `Серия · ${item.streak} ${formatStreakUnit(item.streak)}`}
       </Tag>
       <div className={styles.week}>
-        {WEEK_DAYS.map((label, index) => {
-          return (
-            <div key={label} className={styles.day}>
-              <span className={styles.dayLabel}>{label}</span>
-              <ChangeHabitComplitionButton
-                status={item.week_completion[index]}
-                id={item.habit.id}
-                date={weekDates[index]}
-              />
-            </div>
-          );
-        })}
+        {WEEK_DAYS.map((label, index) => (
+          <div key={label} className={styles.day}>
+            <span className={styles.dayLabel}>{label}</span>
+            <ChangeHabitCompletionButton
+              status={item.week_completion[index]}
+              id={item.habit.id}
+              date={weekDates[index]}
+            />
+          </div>
+        ))}
       </div>
 
       <p className={footer.className}>{footer.text}</p>

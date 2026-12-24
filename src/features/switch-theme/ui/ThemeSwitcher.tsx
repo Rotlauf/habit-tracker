@@ -1,4 +1,4 @@
-import { useTheme } from "@/app/providers/ThemeProvider";
+import { useTheme } from "@/shared/lib/theme";
 import { Switch } from "antd";
 import styles from "./ThemeSwitcher.module.scss";
 

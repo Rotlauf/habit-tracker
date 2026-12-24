@@ -1,5 +1,5 @@
 import type { Rule } from "antd/es/form";
-import { MAX_TITLE_LENGTH } from "../lib/consts";
+import { MAX_TITLE_LENGTH } from "./constants";
 export const habitRules = {
   title: [
     { required: true, whitespace: true, message: "Укажите название" },

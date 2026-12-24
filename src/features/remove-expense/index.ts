@@ -1,1 +1,1 @@
-export { default as RemoveExpenseButton } from "./ui/RemoveExpenseButton";
+export { RemoveExpenseButton } from "./ui/RemoveExpenseButton";

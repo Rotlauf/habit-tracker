@@ -14,12 +14,6 @@ export interface CreateExpenseDto {
   description?: string;
 }
 
-export interface ExpenseFilter {
-  category_id: CategoryId | null;
-  from: string | null;
-  to: string | null;
-}
-
 export type ExpenseFiltersType = {
   /** Включительные границы в формате `YYYY-MM-DD`. */
   period: [string, string] | null;

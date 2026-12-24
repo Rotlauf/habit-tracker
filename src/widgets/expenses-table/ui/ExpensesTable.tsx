@@ -1,9 +1,7 @@
+import { ExpenseTotal, sumOf, type Expense } from "@/entities/expense";
 import { Empty, Skeleton, Table } from "antd";
-import type { Expense } from "@/entities/expense";
-import { createExpensesTableColumns } from "./expense-table-columns";
-import { ExpenseTotal } from "@/entities/expense";
-import { sumOf } from "@/entities/expense/lib/sumOf";
 import { EXPENSES_TABLE_PAGE_SIZE } from "../lib/consts";
+import { createExpensesTableColumns } from "./expense-table-columns";
 import styles from "./ExpensesTable.module.scss";
 
 export type ExpensesTableProps = {
@@ -12,7 +10,7 @@ export type ExpensesTableProps = {
   withPagination?: boolean;
 };
 
-const ExpensesTable = ({
+export const ExpensesTable = ({
   expenses,
   loading,
   withPagination = true,
@@ -27,8 +25,6 @@ const ExpensesTable = ({
         <>
           <Table<Expense>
             rowKey="id"
-            loading={loading}
-            showHeader={true}
             dataSource={expenses}
             columns={createExpensesTableColumns()}
             scroll={{ x: true }}
@@ -44,4 +40,3 @@ const ExpensesTable = ({
     </div>
   );
 };
-export default ExpensesTable;

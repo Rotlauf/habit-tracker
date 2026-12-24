@@ -1,7 +1,6 @@
+import { ThemeContext, type ThemeType } from "@/shared/lib/theme";
 import { ConfigProvider, theme as antdTheme } from "antd";
 import {
-  createContext,
-  useContext,
   useLayoutEffect,
   useMemo,
   useState,
@@ -10,27 +9,9 @@ import {
 
 const THEME_STORAGE_KEY = "theme";
 
-type ThemeType = "light" | "dark";
-
 function readStoredTheme(): ThemeType {
   const stored = localStorage.getItem(THEME_STORAGE_KEY);
   return stored === "dark" || stored === "light" ? stored : "light";
-}
-
-type ThemeContextValue = {
-  theme: ThemeType;
-  setTheme: (theme: ThemeType) => void;
-  isDark: boolean;
-};
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
-
-export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error("useTheme must be used within ThemeProvider");
-  }
-  return context;
 }
 
 const ROBOTO_STACK =

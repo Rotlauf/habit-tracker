@@ -1,13 +1,13 @@
+import type { Expense } from "@/entities/expense";
 import { RemoveExpenseButton } from "@/features/remove-expense";
-import UpdateExpenseTrigger from "@/features/update-expense/ui/UpdateExpenseTrigger";
+import { UpdateExpenseTrigger } from "@/features/update-expense";
 import { Space } from "antd";
-import type { Expense } from "../model/types";
 
 type ExpenseRowActionsProps = {
   expense: Expense;
 };
 
-const ExpenseRowActions = ({ expense }: ExpenseRowActionsProps) => {
+export const ExpenseRowActions = ({ expense }: ExpenseRowActionsProps) => {
   return (
     <Space size="middle">
       <UpdateExpenseTrigger expense={expense} />
@@ -15,5 +15,3 @@ const ExpenseRowActions = ({ expense }: ExpenseRowActionsProps) => {
     </Space>
   );
 };
-
-export default ExpenseRowActions;

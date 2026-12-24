@@ -1,6 +1,6 @@
 import { supabase } from "@/shared/api/supabase/client";
+import { formatDateISO } from "@/shared/lib/date";
 import type { HabitCompletion } from "../model/types";
-import { formatDateISO, type WeekRange } from "../lib/week-range";
 
 export const habitCompletionApi = {
   async getSince(since: Date): Promise<HabitCompletion[]> {
@@ -8,16 +8,6 @@ export const habitCompletionApi = {
       .from("habit_completions")
       .select("*")
       .gte("date", formatDateISO(since));
-    if (error) throw error;
-    return data ?? [];
-  },
-
-  async getAll(weekRange: WeekRange): Promise<HabitCompletion[]> {
-    const { data, error } = await supabase
-      .from("habit_completions")
-      .select("*")
-      .gte("date", formatDateISO(weekRange.startDate))
-      .lte("date", formatDateISO(weekRange.endDate));
     if (error) throw error;
     return data ?? [];
   },

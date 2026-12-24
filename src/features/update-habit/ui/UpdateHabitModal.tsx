@@ -1,15 +1,18 @@
-import type { Habit, HabitFormValues } from "@/entities/habit";
-import { HabitForm } from "@/entities/habit/ui/HabitForm";
-import { Form, Modal } from "antd";
-import { useUpdateHabitSubmit } from "../modal/useUpdateHabitSubmit";
-import { mapHabitToFormValues } from "@/entities/habit/lib/map-habit-to-form";
+import {
+  HabitForm,
+  mapHabitToFormValues,
+  type Habit,
+  type HabitFormValues,
+} from "@/entities/habit";
 import { showSubmitFailure } from "@/shared/lib/form";
+import { Form, Modal } from "antd";
+import { useUpdateHabitSubmit } from "../model/useUpdateHabitSubmit";
 
-interface UpdateHabitModalProps {
+type UpdateHabitModalProps = {
   open: boolean;
   onClose: () => void;
   habit: Habit;
-}
+};
 
 export function UpdateHabitModal({
   open,
@@ -29,11 +32,12 @@ export function UpdateHabitModal({
     const result = await submit(values);
     if (!result.ok) showSubmitFailure(form, result);
   };
+
   return (
     <Modal
+      title="Редактирование привычки"
       open={open}
       onCancel={onCloseForm}
-      title="Редактирование привычки"
       width={480}
       centered
       destroyOnHidden

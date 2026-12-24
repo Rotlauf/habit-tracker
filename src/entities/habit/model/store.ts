@@ -1,16 +1,15 @@
+import { getWeekRange } from "@/shared/lib/date";
 import { makeAutoObservable, runInAction } from "mobx";
+import { habitApi } from "../api/habit.api";
+import { habitCompletionApi } from "../api/habitCompletion.api";
+import { buildHabitWeekViews } from "../lib/build-habit-week-views";
+import { STREAK_HISTORY_DAYS } from "../lib/calculate-habit-streak";
 import type {
   CreateHabitDto,
   Habit,
   HabitCompletion,
   HabitWeekView,
 } from "./types";
-import { habitApi } from "../api/habit.api";
-import { habitCompletionApi } from "../api/habitCompletion.api";
-import { buildHabitWeekViews } from "../lib/build-habit-week-views";
-import { STREAK_HISTORY_DAYS } from "../lib/calculate-habit-streak";
-import { getWeekRange } from "../lib/week-range";
-import { message } from "antd";
 
 export class HabitStore {
   habits: Habit[] = [];
@@ -39,17 +38,23 @@ export class HabitStore {
     date: string,
     revision: number,
   ) {
-    return this.completionRevision.get(this.completionCellKey(habitId, date)) === revision;
+    return (
+      this.completionRevision.get(this.completionCellKey(habitId, date)) ===
+      revision
+    );
+  }
+
+  private findCompletionIndex(habitId: string, date: string) {
+    return this.habitCompletions.findIndex(
+      (item) => item.habit_id === habitId && item.date === date,
+    );
   }
 
   async ensureHabitWeekViewsLoaded() {
-    if (this.habitWeekViews.length > 0 || this.isHabitWeekViewsLoading) return;
+    if (this.habits.length > 0 || this.isHabitWeekViewsLoading) return;
     this.isHabitWeekViewsLoading = true;
     try {
-      await this.getHabits();
-      await this.getHabitCompletions();
-    } catch {
-      message.error("Не удалось загрузить привычки");
+      await Promise.all([this.getHabits(), this.getHabitCompletions()]);
     } finally {
       runInAction(() => {
         this.isHabitWeekViewsLoading = false;
@@ -79,48 +84,34 @@ export class HabitStore {
     runInAction(() => {
       this.habitCompletions = habitCompletions;
     });
-    return this.habitCompletions;
   }
 
-  async changeHabitComplition(
+  async changeHabitCompletion(
     id: string,
     date: string,
     status: "done" | "missed" | "pending",
   ) {
-    const nextStatus: "done" | "missed" =
-      status === "pending" ? "done" : status === "done" ? "missed" : "done";
-
+    const nextStatus: "done" | "missed" = status === "done" ? "missed" : "done";
     const revision = this.bumpCompletionRevision(id, date);
 
-    const index = this.habitCompletions.findIndex(
-      (item) => item.habit_id === id && item.date === date,
-    );
+    const index = this.findCompletionIndex(id, date);
     const previous: HabitCompletion | null =
       index === -1 ? null : { ...this.habitCompletions[index] };
 
-    runInAction(() => {
-      if (index === -1) {
-        this.habitCompletions.push({
-          habit_id: id,
-          date,
-          status: nextStatus,
-        });
-      } else {
-        this.habitCompletions[index] = {
-          ...this.habitCompletions[index],
-          status: nextStatus,
-        };
-      }
-    });
+    if (index === -1) {
+      this.habitCompletions.push({ habit_id: id, date, status: nextStatus });
+    } else {
+      this.habitCompletions[index] = {
+        ...this.habitCompletions[index],
+        status: nextStatus,
+      };
+    }
 
     try {
       const updated = await habitCompletionApi.upsert(id, date, nextStatus);
       runInAction(() => {
         if (!this.isLatestCompletionRevision(id, date, revision)) return;
-
-        const currentIndex = this.habitCompletions.findIndex(
-          (item) => item.habit_id === id && item.date === date,
-        );
+        const currentIndex = this.findCompletionIndex(id, date);
         if (currentIndex !== -1) {
           this.habitCompletions[currentIndex] = updated;
         }
@@ -129,19 +120,14 @@ export class HabitStore {
     } catch (error) {
       runInAction(() => {
         if (!this.isLatestCompletionRevision(id, date, revision)) return;
-
-        const currentIndex = this.habitCompletions.findIndex(
-          (item) => item.habit_id === id && item.date === date,
-        );
+        const currentIndex = this.findCompletionIndex(id, date);
+        if (currentIndex === -1) return;
         if (previous === null) {
-          if (currentIndex !== -1) {
-            this.habitCompletions.splice(currentIndex, 1);
-          }
-        } else if (currentIndex !== -1) {
+          this.habitCompletions.splice(currentIndex, 1);
+        } else {
           this.habitCompletions[currentIndex] = previous;
         }
       });
-      message.error("Не удалось изменить завершение привычки");
       throw error;
     }
   }
@@ -154,12 +140,14 @@ export class HabitStore {
   }
 
   async update(id: string, dto: CreateHabitDto) {
-    const index = this.habits.findIndex((item) => item.id === id);
-    if (index === -1) throw new Error("Ошибка обновления: привычка не найдена");
+    if (!this.habits.some((item) => item.id === id)) {
+      throw new Error("Ошибка обновления: привычка не найдена");
+    }
 
     const updated = await habitApi.update(id, dto);
     runInAction(() => {
-      this.habits[index] = updated;
+      const index = this.habits.findIndex((item) => item.id === id);
+      if (index !== -1) this.habits[index] = updated;
     });
   }
 
@@ -168,15 +156,13 @@ export class HabitStore {
     if (index === -1) throw new Error("Ошибка удаления: привычка не найдена");
 
     const removed = this.habits[index];
-    runInAction(() => {
-      this.habits.splice(index, 1);
-    });
+    this.habits.splice(index, 1);
 
     try {
       await habitApi.remove(id);
     } catch (error) {
       runInAction(() => {
-        this.habits.splice(index, 0, removed);
+        this.habits.splice(Math.min(index, this.habits.length), 0, removed);
       });
       throw error;
     }

@@ -1,6 +1,6 @@
-import type { CreateExpenseDto } from "@/entities/expense";
 import dayjs from "dayjs";
 import type { ExpenseFormValues } from "../model/expense-form.types";
+import type { CreateExpenseDto } from "../model/types";
 
 export function mapFormToDto(values: ExpenseFormValues): CreateExpenseDto {
   if (values.date == null) {

@@ -1,17 +1,19 @@
-import { countComplitedToday, habitStore } from "@/entities/habit";
-import { StatCard } from "@/shared/ui/stat-card";
-import { Progress, Skeleton } from "antd";
+import { countCompletedToday, habitStore } from "@/entities/habit";
+import { StatCard, StatCardSub, StatCardValue } from "@/shared/ui/stat-card";
+import { message, Progress, Skeleton } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect } from "react";
-import styles from "./HabitTodayComplition.module.scss";
+import styles from "./HabitTodayCompletion.module.scss";
 
-export const HabitTodayComplition = observer(() => {
+export const HabitTodayCompletion = observer(() => {
   useEffect(() => {
-    habitStore.ensureHabitWeekViewsLoaded();
+    habitStore
+      .ensureHabitWeekViewsLoaded()
+      .catch(() => message.error("Не удалось загрузить привычки"));
   }, []);
 
   const total = habitStore.habitWeekViews.length;
-  const done = countComplitedToday(habitStore.habitWeekViews);
+  const done = countCompletedToday(habitStore.habitWeekViews);
   const percent = total > 0 ? Math.round((done / total) * 100) : 0;
 
   return (
@@ -21,16 +23,16 @@ export const HabitTodayComplition = observer(() => {
       ) : (
         <div className={styles.layout}>
           <div className={styles.textBlock}>
-            <StatCard.Value>
+            <StatCardValue>
               {done} / {total}
-            </StatCard.Value>
-            <StatCard.Sub>
+            </StatCardValue>
+            <StatCardSub>
               {percent < 50
                 ? "Скоро все будет!"
                 : percent < 100
                   ? "Ещё немного до цели"
                   : "Вы достигли цели!"}
-            </StatCard.Sub>
+            </StatCardSub>
           </div>
           <Progress
             type="circle"

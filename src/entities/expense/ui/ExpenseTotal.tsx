@@ -13,5 +13,3 @@ export const ExpenseTotal = ({ amount }: ExpenseTotalProps) => {
     </Typography.Text>
   );
 };
-
-export default ExpenseTotal;

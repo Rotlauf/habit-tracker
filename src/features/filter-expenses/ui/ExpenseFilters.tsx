@@ -1,5 +1,5 @@
 import { DatePicker, Input, Select } from "antd";
-import styles from "./styles.module.scss";
+import styles from "./ExpenseFilters.module.scss";
 import {
   EXPENSE_CATEGORIES,
   type ExpenseFiltersType,

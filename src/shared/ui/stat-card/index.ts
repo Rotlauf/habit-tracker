@@ -1,1 +1,1 @@
-export { StatCard } from "./StatCard";
+export { StatCard, StatCardSub, StatCardValue } from "./StatCard";

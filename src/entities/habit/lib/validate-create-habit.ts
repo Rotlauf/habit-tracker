@@ -1,5 +1,5 @@
 import type { CreateHabitDto } from "../model/types";
-import { MAX_TITLE_LENGTH } from "./consts";
+import { MAX_TITLE_LENGTH } from "../model/constants";
 
 export function validateCreateHabit(
   dto: CreateHabitDto,

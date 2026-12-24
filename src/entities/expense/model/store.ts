@@ -1,12 +1,11 @@
 import { makeAutoObservable, runInAction } from "mobx";
 import type { CreateExpenseDto, Expense } from "./types";
 import { expenseApi } from "../api/expense.api";
-import { compareExpenseDesc } from "../lib/copmare-expense-desc";
+import { compareExpenseDesc } from "../lib/compare-expense-desc";
 
 export class ExpenseStore {
   items: Expense[] = [];
   isLoading = false;
-  error: Error | null = null;
 
   constructor() {
     makeAutoObservable(this);
@@ -16,13 +15,10 @@ export class ExpenseStore {
     const created = await expenseApi.create(dto);
 
     runInAction(() => {
-      let index = this.items.length;
-      for (let i = 0; i < this.items.length; i++) {
-        if (compareExpenseDesc(created, this.items[i]) < 0) continue;
-        index = i;
-        break;
-      }
-      this.items.splice(index, 0, created);
+      const index = this.items.findIndex(
+        (item) => compareExpenseDesc(created, item) >= 0,
+      );
+      this.items.splice(index === -1 ? this.items.length : index, 0, created);
     });
   }
 
@@ -50,12 +46,14 @@ export class ExpenseStore {
   }
 
   async update(id: string, dto: CreateExpenseDto) {
-    const index = this.items.findIndex((item) => item.id === id);
-    if (index === -1) return;
+    if (!this.items.some((item) => item.id === id)) {
+      throw new Error("Ошибка обновления: расход не найден");
+    }
 
     const updated = await expenseApi.update(id, dto);
     runInAction(() => {
-      this.items[index] = updated;
+      const index = this.items.findIndex((item) => item.id === id);
+      if (index !== -1) this.items[index] = updated;
     });
   }
 
@@ -64,15 +62,13 @@ export class ExpenseStore {
     if (index === -1) throw new Error("Ошибка удаления: расход не найден");
 
     const removed = this.items[index];
-    runInAction(() => {
-      this.items.splice(index, 1);
-    });
+    this.items.splice(index, 1);
 
     try {
       await expenseApi.remove(id);
     } catch (error) {
       runInAction(() => {
-        this.items.splice(index, 0, removed);
+        this.items.splice(Math.min(index, this.items.length), 0, removed);
       });
       throw error;
     }

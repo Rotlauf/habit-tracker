@@ -1,10 +1,9 @@
+import { ExpenseForm, type ExpenseFormValues } from "@/entities/expense";
+import { showSubmitFailure } from "@/shared/lib/form";
 import { Form, Modal } from "antd";
 import { useAddExpenseSubmit } from "../model/useAddExpenseSubmit";
-import type { ExpenseFormValues } from "@/entities/expense";
-import { ExpenseForm } from "@/entities/expense/ui/ExpenseForm";
-import { showSubmitFailure } from "@/shared/lib/form";
 
-export type AddExpenseModalProps = {
+type AddExpenseModalProps = {
   open: boolean;
   onClose: () => void;
 };
@@ -40,5 +39,3 @@ export const AddExpenseModal = ({ open, onClose }: AddExpenseModalProps) => {
     </Modal>
   );
 };
-
-export default AddExpenseModal;

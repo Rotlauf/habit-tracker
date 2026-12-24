@@ -1,1 +1,1 @@
-export { HabitTodayComplition } from "./ui/HabitTodayComplition";
+export { HabitTodayCompletion } from "./ui/HabitTodayCompletion";

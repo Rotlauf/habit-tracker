@@ -3,16 +3,18 @@ import {
   formatExpenseAmount,
   getWeeklyExpensesSummary,
 } from "@/entities/expense";
-import { StatCard } from "@/shared/ui/stat-card";
+import { StatCard, StatCardSub, StatCardValue } from "@/shared/ui/stat-card";
 import { ArrowDownOutlined, ArrowUpOutlined } from "@ant-design/icons";
-import { Skeleton } from "antd";
+import { message, Skeleton } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect } from "react";
 import styles from "./WeeklyExpenses.module.scss";
 
 export const WeeklyExpenses = observer(() => {
   useEffect(() => {
-    expenseStore.ensureLoaded();
+    expenseStore
+      .ensureLoaded()
+      .catch(() => message.error("Не удалось загрузить траты"));
   }, []);
 
   const { total, changePercent } = getWeeklyExpensesSummary(expenseStore.items);
@@ -23,8 +25,8 @@ export const WeeklyExpenses = observer(() => {
         <Skeleton active paragraph={{ rows: 1 }} />
       ) : (
         <>
-          <StatCard.Value>{formatExpenseAmount(total)}</StatCard.Value>
-          <StatCard.Sub>
+          <StatCardValue>{formatExpenseAmount(total)}</StatCardValue>
+          <StatCardSub>
             {changePercent === null ? (
               "Нет трат за прошлую неделю"
             ) : (
@@ -40,7 +42,7 @@ export const WeeklyExpenses = observer(() => {
                 vs прошлая неделя
               </>
             )}
-          </StatCard.Sub>
+          </StatCardSub>
         </>
       )}
     </StatCard>

@@ -5,46 +5,29 @@ type StatCardProps = {
   title: string;
   children: ReactNode;
   className?: string;
-  "aria-label"?: string;
 };
 
-function StatCardRoot({ title, children, className, "aria-label": ariaLabel }: StatCardProps) {
+type StatCardPartProps = {
+  children: ReactNode;
+  className?: string;
+};
+
+const cx = (...names: (string | undefined)[]) =>
+  names.filter(Boolean).join(" ");
+
+export function StatCard({ title, children, className }: StatCardProps) {
   return (
-    <section
-      className={[styles.card, className].filter(Boolean).join(" ")}
-      aria-label={ariaLabel ?? title}
-    >
-      <h4 className={styles.title}>{title}</h4>
+    <section className={cx(styles.card, className)} aria-label={title}>
+      <h2 className={styles.title}>{title}</h2>
       <div className={styles.body}>{children}</div>
     </section>
   );
 }
 
-function StatCardValue({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={[styles.value, className].filter(Boolean).join(" ")}>{children}</div>
-  );
+export function StatCardValue({ children, className }: StatCardPartProps) {
+  return <div className={cx(styles.value, className)}>{children}</div>;
 }
 
-function StatCardValueRow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={[styles.valueRow, className].filter(Boolean).join(" ")}>{children}</div>
-  );
+export function StatCardSub({ children, className }: StatCardPartProps) {
+  return <p className={cx(styles.sub, className)}>{children}</p>;
 }
-
-function StatCardMeta({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <span className={[styles.meta, className].filter(Boolean).join(" ")}>{children}</span>
-  );
-}
-
-function StatCardSub({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={[styles.sub, className].filter(Boolean).join(" ")}>{children}</p>;
-}
-
-export const StatCard = Object.assign(StatCardRoot, {
-  Value: StatCardValue,
-  ValueRow: StatCardValueRow,
-  Meta: StatCardMeta,
-  Sub: StatCardSub,
-});

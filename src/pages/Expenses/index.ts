@@ -1,1 +1,1 @@
-export { default as ExpensesPage } from "./ui/ExpensesPage";
+export { ExpensesPage } from "./ui/ExpensesPage";

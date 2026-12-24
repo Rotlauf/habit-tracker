@@ -1,25 +1,15 @@
-import { Button } from "antd";
 import { useModal } from "@/shared/hooks/useModal";
+import { Button } from "antd";
 import { AddHabitModal } from "./AddHabitModal";
 
 export const AddHabitTrigger = () => {
-  const { open, setOpen } = useModal(false);
+  const { open, setOpen } = useModal();
   return (
     <>
-      <Button
-        type="primary"
-        onClick={() => {
-          setOpen(true);
-        }}
-      >
+      <Button type="primary" onClick={() => setOpen(true)}>
         Добавить привычку
       </Button>
-      <AddHabitModal
-        open={open}
-        onClose={() => {
-          setOpen(false);
-        }}
-      />
+      <AddHabitModal open={open} onClose={() => setOpen(false)} />
     </>
   );
 };

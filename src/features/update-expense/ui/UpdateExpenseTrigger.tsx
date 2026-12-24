@@ -1,8 +1,8 @@
-import { Button } from "antd";
-import UpdateExpenseModal from "./UpdateExpenseModal";
+import type { Expense } from "@/entities/expense";
 import { useModal } from "@/shared/hooks/useModal";
 import { EditOutlined } from "@ant-design/icons";
-import type { Expense } from "@/entities/expense";
+import { Button } from "antd";
+import { UpdateExpenseModal } from "./UpdateExpenseModal";
 
 type UpdateExpenseTriggerProps = {
   expense: Expense;
@@ -11,25 +11,20 @@ type UpdateExpenseTriggerProps = {
 export const UpdateExpenseTrigger = ({
   expense,
 }: UpdateExpenseTriggerProps) => {
-  const { open, setOpen } = useModal(false);
+  const { open, setOpen } = useModal();
   return (
     <>
       <Button
         type="text"
         icon={<EditOutlined />}
-        onClick={() => {
-          setOpen(true);
-        }}
+        onClick={() => setOpen(true)}
         aria-label="Редактировать"
       />
       <UpdateExpenseModal
         open={open}
         expense={expense}
-        onClose={() => {
-          setOpen(false);
-        }}
+        onClose={() => setOpen(false)}
       />
     </>
   );
 };
-export default UpdateExpenseTrigger;

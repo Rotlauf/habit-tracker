@@ -7,21 +7,13 @@ export type {
 } from "./model/types";
 export { habitStore } from "./model/store";
 export { habitRules } from "./model/habit-rules";
-export type { WeekRange } from "./lib/week-range";
-export {
-  formatDateISO,
-  getMondayBasedWeekDates,
-  getWeekRange,
-  weekDayIndexFromDateString,
-} from "./lib/week-range";
-export { buildHabitWeekViews } from "./lib/build-habit-week-views";
-export { countComplitedToday } from "./lib/count-complited-today";
-export {
-  calculateHabitStreak,
-  STREAK_HISTORY_DAYS,
-} from "./lib/calculate-habit-streak";
+export { HabitForm } from "./ui/HabitForm";
+export { countCompletedToday } from "./lib/count-completed-today";
 export {
   formatStreakUnit,
   getBestStreak,
   type BestStreak,
 } from "./lib/get-best-streak";
+export { mapHabitFormToDto } from "./lib/map-habit-form-to-dto";
+export { mapHabitToFormValues } from "./lib/map-habit-to-form";
+export { validateCreateHabit } from "./lib/validate-create-habit";

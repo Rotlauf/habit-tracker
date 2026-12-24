@@ -1,28 +1,26 @@
+import type { Habit } from "@/entities/habit";
+import { useModal } from "@/shared/hooks/useModal";
 import { EditOutlined } from "@ant-design/icons";
 import { Button } from "antd";
-import type { Habit } from "@/entities/habit";
-import { useState } from "react";
 import { UpdateHabitModal } from "./UpdateHabitModal";
 
-interface UpdateHabitTriggerProps {
+type UpdateHabitTriggerProps = {
   habit: Habit;
-}
+};
 
 export function UpdateHabitTrigger({ habit }: UpdateHabitTriggerProps) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { open, setOpen } = useModal();
   return (
     <>
       <Button
         type="text"
         icon={<EditOutlined />}
         aria-label="Редактировать привычку"
-        onClick={() => {
-          setIsModalOpen(true);
-        }}
+        onClick={() => setOpen(true)}
       />
       <UpdateHabitModal
-        open={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        open={open}
+        onClose={() => setOpen(false)}
         habit={habit}
       />
     </>

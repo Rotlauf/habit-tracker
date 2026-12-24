@@ -47,15 +47,15 @@
 }
 
 .tagWarning {
-  color: #ad6800;
-  background: #fff7e6;
-  border-color: #ffd591;
+  color: var(--habit-tag-warning-text);
+  background: var(--habit-tag-warning-bg);
+  border-color: var(--habit-tag-warning-border);
 }
 
 .tagError {
   color: var(--habit-error-text);
-  background: #fff1f0;
-  border-color: #ffa39e;
+  background: var(--habit-tag-error-bg);
+  border-color: var(--habit-tag-error-border);
 }
 
 .week {

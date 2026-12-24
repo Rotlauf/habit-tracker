@@ -1,7 +1,10 @@
+import { MAX_DESCRIPTION_LENGTH } from "../model/constants";
 import type { CreateExpenseDto } from "../model/types";
+
 export type CreateExpenseFieldErrors = Partial<
-  Record<keyof CreateExpenseDto | "amount", string>
+  Record<keyof CreateExpenseDto, string>
 >;
+
 export function validateCreateExpense(
   dto: Partial<CreateExpenseDto>,
 ): CreateExpenseFieldErrors | null {
@@ -15,8 +18,8 @@ export function validateCreateExpense(
   if (!dto.date) {
     errors.date = "Укажите дату";
   }
-  if (dto.description && dto.description.length > 100) {
-    errors.description = "Не больше 100 символов";
+  if (dto.description && dto.description.length > MAX_DESCRIPTION_LENGTH) {
+    errors.description = `Не больше ${MAX_DESCRIPTION_LENGTH} символов`;
   }
   return Object.keys(errors).length ? errors : null;
 }

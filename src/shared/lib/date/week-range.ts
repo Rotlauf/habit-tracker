@@ -11,6 +11,12 @@ export function formatDateISO(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
+/** Сдвиг календарной даты `YYYY-MM-DD` на `delta` дней. */
+export function addDaysISO(iso: string, delta: number): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return formatDateISO(new Date(y, m - 1, d + delta));
+}
+
 /** Понедельник недели, в которую попадает `anchor` (локальное время). */
 export function getMondayOfWeek(anchor: Date): Date {
   const date = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate());

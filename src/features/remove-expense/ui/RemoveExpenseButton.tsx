@@ -6,7 +6,7 @@ type RemoveExpenseButtonProps = {
   id: string;
 };
 
-export default function RemoveExpenseButton({ id }: RemoveExpenseButtonProps) {
+export function RemoveExpenseButton({ id }: RemoveExpenseButtonProps) {
   const { remove } = useRemoveExpenseSubmit();
   return (
     <Button
@@ -17,7 +17,7 @@ export default function RemoveExpenseButton({ id }: RemoveExpenseButtonProps) {
         Modal.confirm({
           title: "Удалить расход?",
           onOk: () => {
-            void remove(id)
+            remove(id)
               .then(() => message.success("Расход успешно удалён"))
               .catch(() => message.error("Не удалось удалить расход"));
           },

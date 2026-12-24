@@ -1,12 +1,14 @@
 import { formatStreakUnit, getBestStreak, habitStore } from "@/entities/habit";
-import { StatCard } from "@/shared/ui/stat-card";
-import { Skeleton } from "antd";
+import { StatCard, StatCardSub, StatCardValue } from "@/shared/ui/stat-card";
+import { message, Skeleton } from "antd";
 import { observer } from "mobx-react-lite";
 import { useEffect } from "react";
 
 export const HabitBestStreak = observer(() => {
   useEffect(() => {
-    habitStore.ensureHabitWeekViewsLoaded();
+    habitStore
+      .ensureHabitWeekViewsLoaded()
+      .catch(() => message.error("Не удалось загрузить привычки"));
   }, []);
 
   const { streak } = getBestStreak(habitStore.habitWeekViews);
@@ -17,10 +19,10 @@ export const HabitBestStreak = observer(() => {
         <Skeleton active paragraph={{ rows: 1 }} />
       ) : (
         <>
-          <StatCard.Value>
+          <StatCardValue>
             {streak} {formatStreakUnit(streak)}
-          </StatCard.Value>
-          <StatCard.Sub>Личный рекорд — так держать!</StatCard.Sub>
+          </StatCardValue>
+          <StatCardSub>Личный рекорд — так держать!</StatCardSub>
         </>
       )}
     </StatCard>

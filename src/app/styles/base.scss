@@ -19,6 +19,11 @@
   --habit-missed-bg: #fff2f0;
   --habit-missed-border: #ffccc7;
   --habit-pending-border: #d9d9d9;
+  --habit-tag-warning-text: #ad6800;
+  --habit-tag-warning-bg: #fff7e6;
+  --habit-tag-warning-border: #ffd591;
+  --habit-tag-error-bg: #fff1f0;
+  --habit-tag-error-border: #ffa39e;
 }
 [data-theme="dark"] {
   --text: rgba(255, 255, 255, 0.85);
@@ -40,6 +45,11 @@
   --habit-missed-bg: #2c1618;
   --habit-missed-border: #5c2526;
   --habit-pending-border: #424242;
+  --habit-tag-warning-text: #d89614;
+  --habit-tag-warning-bg: #2b2111;
+  --habit-tag-warning-border: #594214;
+  --habit-tag-error-bg: #2a1215;
+  --habit-tag-error-border: #58181c;
 }
 
 body {
@@ -49,6 +59,18 @@ body {
   color: var(--text);
   background: var(--bg);
   line-height: 22px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .container {

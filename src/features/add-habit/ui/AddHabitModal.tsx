@@ -1,13 +1,12 @@
-import type { HabitFormValues } from "@/entities/habit";
-import { useAddHabitSubmit } from "../model/useAddHabitSubmit";
-import { Form, Modal } from "antd";
-import { HabitForm } from "@/entities/habit/ui/HabitForm";
+import { HabitForm, type HabitFormValues } from "@/entities/habit";
 import { showSubmitFailure } from "@/shared/lib/form";
+import { Form, Modal } from "antd";
+import { useAddHabitSubmit } from "../model/useAddHabitSubmit";
 
-interface AddHabitModalProps {
+type AddHabitModalProps = {
   open: boolean;
   onClose: () => void;
-}
+};
 
 export const AddHabitModal = ({ open, onClose }: AddHabitModalProps) => {
   const [form] = Form.useForm<HabitFormValues>();

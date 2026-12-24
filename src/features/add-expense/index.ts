@@ -1,1 +1,1 @@
-export { default as AddExpenseTrigger } from "./ui/AddExpenseTrigger";
+export { AddExpenseTrigger } from "./ui/AddExpenseTrigger";

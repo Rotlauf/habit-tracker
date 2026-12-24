@@ -1,7 +1,7 @@
 import { Button, Form, Input, Space, type FormInstance } from "antd";
 import styles from "./HabitForm.module.scss";
 import type { HabitFormValues } from "../model/types";
-import { MAX_TITLE_LENGTH } from "../lib/consts";
+import { MAX_TITLE_LENGTH } from "../model/constants";
 import { habitRules } from "../model/habit-rules";
 
 export type HabitFormProps = {

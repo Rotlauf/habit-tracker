@@ -1,1 +1,1 @@
-export * from "./ui/AddHabitTrigger";
+export { AddHabitTrigger } from "./ui/AddHabitTrigger";

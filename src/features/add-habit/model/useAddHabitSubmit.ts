@@ -1,6 +1,9 @@
-import { habitStore, type HabitFormValues } from "@/entities/habit";
-import { mapHabitFormToDto } from "@/entities/habit/lib/map-habit-form-to-dto";
-import { validateCreateHabit } from "@/entities/habit/lib/validate-create-habit";
+import {
+  habitStore,
+  mapHabitFormToDto,
+  validateCreateHabit,
+  type HabitFormValues,
+} from "@/entities/habit";
 import { useState } from "react";
 
 export const useAddHabitSubmit = (onSuccess: () => void) => {
@@ -20,8 +23,5 @@ export const useAddHabitSubmit = (onSuccess: () => void) => {
       setSubmitting(false);
     }
   };
-  return {
-    submit,
-    submitting,
-  };
+  return { submit, submitting };
 };

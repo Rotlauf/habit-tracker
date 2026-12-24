@@ -6,7 +6,7 @@ type ExpenseCategoryTagProps = {
   categoryId: CategoryId;
 };
 
-const ExpenseCategoryTag = ({ categoryId }: ExpenseCategoryTagProps) => {
+export const ExpenseCategoryTag = ({ categoryId }: ExpenseCategoryTagProps) => {
   const { label, tagVariant } = getCategoryMeta(categoryId);
 
   return (
@@ -15,5 +15,3 @@ const ExpenseCategoryTag = ({ categoryId }: ExpenseCategoryTagProps) => {
     </Tag>
   );
 };
-
-export default ExpenseCategoryTag;
